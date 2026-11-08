@@ -9,7 +9,7 @@ import (
 )
 
 const (
-	TargetURL = "https://www.researchcatalogue.net/portal/search-result?fulltext=&title=&autocomplete=&keyword=%s&portal=%s&statusprogress=0&statuspublished=0&includelimited=0&includeprivate=0&type_research=research&resulttype=research&modifiedafter=&modifiedbefore=&format=json&limit=250&page=0"
+	TargetURL = "https://www.researchcatalogue.net/search/exposition?fulltext=&title=&author=&keyword=%s&portal=%s&format=json&limit=250"
 	Port      = ":3000"
 )
 
@@ -22,7 +22,17 @@ func handler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	targetURL := fmt.Sprintf(TargetURL, url.QueryEscape(keyword), url.QueryEscape(portal))
-	resp, err := http.Get(targetURL)
+	log.Println("Resolved target URL:", targetURL)
+
+	req, err := http.NewRequest("GET", targetURL, nil)
+	if err != nil {
+		http.Error(w, "Error creating request", http.StatusInternalServerError)
+		log.Println("Error creating request:", err)
+		return
+	}
+	req.Header.Set("User-Agent", r.Header.Get("User-Agent"))
+
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		http.Error(w, "Error fetching data", http.StatusInternalServerError)
 		log.Println("Error fetching data:", err)
