@@ -1,9 +1,5 @@
 # RC Portal Feed
 
-Update:
-I have changed the proxy to run as a service on URU.
-You can inspect the logs with  sudo journalctl -u rcfeed-proxy -f
-
 This is a collection of tools to support the design of a Research Catalogue portal homepage. It is specifically aimed at generating *exposition feeds* that can be embedded in a block page to display the portal research activities. A feed represents a collection of expositions that is rendered as one single scrollable carousel. Feeds look like [this](https://www.researchcatalogue.net/view/2639908/2639909).
 
 ## Feed Generation
