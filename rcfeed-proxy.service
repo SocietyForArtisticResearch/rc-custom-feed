@@ -1,0 +1,23 @@
+[Unit]
+Description=RC custom feed proxy (rcfeed.rcdata.org/rcproxy -> researchcatalogue.net search)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+DynamicUser=yes
+WorkingDirectory=/opt/rcfeed-proxy
+ExecStart=/opt/rcfeed-proxy/rcfeed-proxy
+Restart=on-failure
+RestartSec=5
+
+# nothing is written anywhere, so lock the filesystem down entirely
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6
+MemoryMax=128M
+
+[Install]
+WantedBy=multi-user.target

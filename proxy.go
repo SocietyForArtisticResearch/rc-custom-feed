@@ -10,7 +10,8 @@ import (
 
 const (
 	TargetURL = "https://www.researchcatalogue.net/search/exposition?fulltext=&title=&author=&keyword=%s&portal=%s&format=json&limit=250"
-	Port      = ":3000"
+	// Listen on loopback only: Apache (rcfeed.rcdata.org/rcproxy) is the public entry point.
+	Port = "127.0.0.1:3000"
 )
 
 func handler(w http.ResponseWriter, r *http.Request) {
@@ -50,7 +51,7 @@ func handler(w http.ResponseWriter, r *http.Request) {
 func main() {
 	http.HandleFunc("/proxy", handler)
 
-	log.Printf("Proxy server running on http://localhost%s", Port)
+	log.Printf("Proxy server running on http://%s", Port)
 	if err := http.ListenAndServe(Port, nil); err != nil {
 		log.Fatal("ListenAndServe: ", err)
 	}
